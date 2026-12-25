@@ -7,7 +7,7 @@
     "Recall@10": 0.8168,
     "Recall@100": 0.9276
   },
-  "mean_latency_ms": 3.97,
+  "mean_latency_ms": 3.94,
   "per_query": {
     "1": {
       "NDCG@10": 0.0,
