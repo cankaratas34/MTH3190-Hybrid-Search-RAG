@@ -1,4 +1,12 @@
-# Uygulamanın bu aşamadaki kodu yalnızca Python standart kütüphanesini kullanır.
-# Aşağıdakiler testler ve metrik sağlaması içindir.
+# Python 3.11 veya üzeri
+
+# Uygulama
+faiss-cpu==1.16.1
+numpy>=2.0,<3
+sentence-transformers==6.3.0
+torch==2.16.0
+transformers==5.27.1
+
+# Testler ve metrik sağlaması
 pytest==9.2.0
 pytrec-eval-terrier==0.5.11

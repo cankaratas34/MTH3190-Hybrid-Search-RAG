@@ -20,6 +20,7 @@ from io import BytesIO
 from pathlib import Path
 
 from hybrid_search.config import DATA_DIR
+from hybrid_search.errors import DatasetError
 
 logger = logging.getLogger(__name__)
 
@@ -47,10 +48,6 @@ _CHECKSUMS = {
     "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
     "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
 }
-
-
-class DatasetError(RuntimeError):
-    """Veri seti indirilemediğinde veya bozuk olduğunda fırlatılır."""
 
 
 @dataclass(frozen=True, slots=True)

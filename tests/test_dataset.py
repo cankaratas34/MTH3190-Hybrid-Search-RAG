@@ -5,7 +5,8 @@ import hashlib
 import pytest
 
 from hybrid_search import dataset
-from hybrid_search.dataset import DatasetError, SciFactLoader
+from hybrid_search.dataset import SciFactLoader
+from hybrid_search.errors import DatasetError
 
 FILES = {
     "corpus.jsonl": b'{"_id": "d1", "title": "Baslik", "text": "Metin"}\n',
