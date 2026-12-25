@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Veri ve model dosyaları program tarafından indirilir / üretilir
+data/
+models/
+
+# Gizli bilgiler
+.env
+
+.vscode/
+.idea/
+.DS_Store

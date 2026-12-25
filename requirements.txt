@@ -1,0 +1,4 @@
+# Uygulamanın bu aşamadaki kodu yalnızca Python standart kütüphanesini kullanır.
+# Aşağıdakiler testler ve metrik sağlaması içindir.
+pytest==9.2.0
+pytrec-eval-terrier==0.5.11
