@@ -13,7 +13,7 @@ from collections.abc import Mapping, Sequence
 from functools import cached_property
 
 from hybrid_search.config import RERANK_CANDIDATES, RERANK_MODEL, RERANK_REVISION
-from hybrid_search.model_loading import load_model
+from hybrid_search.model_loading import load_sentence_model
 from hybrid_search.retrieval.base import Retriever, SearchResult
 
 
@@ -48,7 +48,7 @@ class CrossEncoderScorer(PairScorer):
 
     @cached_property
     def _model(self):
-        return load_model("CrossEncoder", self._model_name, self._revision)
+        return load_sentence_model("CrossEncoder", self._model_name, self._revision)
 
 
 class RerankingRetriever(Retriever):

@@ -9,7 +9,7 @@ from functools import cached_property
 import numpy as np
 
 from hybrid_search.config import EMBEDDING_MODEL, EMBEDDING_REVISION, QUERY_PREFIX
-from hybrid_search.model_loading import load_model
+from hybrid_search.model_loading import load_sentence_model
 
 
 class TextEncoder(ABC):
@@ -54,7 +54,10 @@ class SentenceTransformerEncoder(TextEncoder):
 
     def encode_documents(self, texts: Sequence[str]) -> np.ndarray:
         return self._model.encode(
-            list(texts), batch_size=self._batch_size, show_progress_bar=True
+            list(texts),
+            batch_size=self._batch_size,
+            # İlerleme çubuğu yalnızca uzun süren işlerde anlamlı.
+            show_progress_bar=len(texts) > 1000,
         )
 
     def encode_query(self, text: str) -> np.ndarray:
@@ -62,4 +65,16 @@ class SentenceTransformerEncoder(TextEncoder):
 
     @cached_property
     def _model(self):
-        return load_model("SentenceTransformer", self._model_name, self._revision)
+        return load_sentence_model("SentenceTransformer", self._model_name, self._revision)
+
+
+def to_unit_length(vectors: np.ndarray) -> np.ndarray:
+    """Her satırı kendi uzunluğuna böler (L2 normalizasyonu)."""
+    vectors = np.asarray(vectors, dtype=np.float32)
+    lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
+    return np.ascontiguousarray(vectors / np.maximum(lengths, 1e-12))
+
+
+def cosine_similarity(left: np.ndarray, right: np.ndarray) -> np.ndarray:
+    """left'in her satırı ile right'ın her satırı arasındaki kosinüs."""
+    return to_unit_length(left) @ to_unit_length(right).T

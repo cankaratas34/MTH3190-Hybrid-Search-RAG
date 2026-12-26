@@ -32,3 +32,18 @@ RRF_K = 60
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
 RERANK_REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
 RERANK_CANDIDATES = 20
+
+# RAG: cevabı yazan açık kaynaklı dil modeli (Apache 2.0).
+LLM_MODEL = "Qwen/Qwen3.5-0.8B"
+LLM_REVISION = "2fc06364715b967f1860aea9cf38778875588b17"
+LLM_MAX_NEW_TOKENS = 180
+# Modele verilen bağlam: kaç doküman, her birinden kaç cümle.
+RAG_DOCUMENTS = 4
+RAG_SENTENCES = 3
+# En yakın dokümanın kosinüs benzerliği bunun altındaysa soru koleksiyonun
+# konusu dışındadır. SciFact train sorgularının tamamı 0.63'ün üzerindedir,
+# konu dışı deneme sorularının tamamı 0.56'nın altında kalmıştır.
+RAG_MIN_SIMILARITY = 0.60
+# Cevaptaki bir cümle, kaynaktaki bir cümleye en az bu kadar benziyorsa o
+# kaynağa bağlanır.
+CITATION_SIMILARITY = 0.85

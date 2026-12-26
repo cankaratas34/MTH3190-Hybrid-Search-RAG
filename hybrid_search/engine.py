@@ -1,4 +1,4 @@
-"""Bütün arama yöntemlerini kuran ve bir arada tutan sınıf."""
+"""Arama yöntemlerini ve RAG hattını kuran, bir arada tutan sınıf."""
 
 from __future__ import annotations
 
@@ -6,6 +6,10 @@ from collections.abc import Sequence
 from functools import cached_property
 
 from hybrid_search.dataset import Document
+from hybrid_search.rag.attribution import SourceAttributor
+from hybrid_search.rag.context import ContextBuilder
+from hybrid_search.rag.generator import LocalLanguageModel, TextGenerator
+from hybrid_search.rag.pipeline import RagPipeline
 from hybrid_search.retrieval.base import Retriever
 from hybrid_search.retrieval.bm25 import BM25Retriever
 from hybrid_search.retrieval.dense import DenseRetriever
@@ -33,11 +37,13 @@ class SearchEngine:
         encoder: TextEncoder | None = None,
         scorer: PairScorer | None = None,
         store: EmbeddingStore | None = None,
+        generator: TextGenerator | None = None,
     ) -> None:
         self._documents = {doc.doc_id: doc for doc in documents}
         self._encoder = encoder or SentenceTransformerEncoder()
         self._scorer = scorer or CrossEncoderScorer()
         self._store = store or EmbeddingStore()
+        self._generator = generator or LocalLanguageModel()
 
     def document(self, doc_id: str) -> Document:
         return self._documents[doc_id]
@@ -66,3 +72,8 @@ class SearchEngine:
     def rerank(self) -> RerankingRetriever:
         texts = {doc_id: doc.content for doc_id, doc in self._documents.items()}
         return RerankingRetriever(self.hybrid, self._scorer, texts)
+
+    @cached_property
+    def rag(self) -> RagPipeline:
+        context = ContextBuilder(self.hybrid, self.dense, self._encoder, self.document)
+        return RagPipeline(context, self._generator, SourceAttributor(self._encoder))

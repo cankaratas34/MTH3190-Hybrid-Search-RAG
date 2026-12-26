@@ -21,7 +21,7 @@ import faiss
 import numpy as np
 
 from hybrid_search.retrieval.base import Retriever, SearchResult
-from hybrid_search.retrieval.encoder import TextEncoder
+from hybrid_search.retrieval.encoder import TextEncoder, to_unit_length
 
 
 class DenseRetriever(Retriever):
@@ -40,7 +40,7 @@ class DenseRetriever(Retriever):
         self._encoder = encoder
         self._doc_ids = list(doc_ids)
         self._index = faiss.IndexFlatIP(embeddings.shape[1])
-        self._index.add(_to_unit_length(embeddings))
+        self._index.add(to_unit_length(embeddings))
 
     def search(self, query: str, top_k: int = 10) -> list[SearchResult]:
         """Sorguyu vektöre çevirir ve en yakın dokümanları döner."""
@@ -49,7 +49,7 @@ class DenseRetriever(Retriever):
         if not query.strip():
             return []
 
-        query_vector = _to_unit_length(self._encoder.encode_query(query)[np.newaxis, :])
+        query_vector = to_unit_length(self._encoder.encode_query(query)[np.newaxis, :])
         scores, positions = self._index.search(
             query_vector, min(top_k, len(self._doc_ids))
         )
@@ -57,10 +57,3 @@ class DenseRetriever(Retriever):
             SearchResult(self._doc_ids[position], float(score))
             for score, position in zip(scores[0], positions[0], strict=True)
         ]
-
-
-def _to_unit_length(vectors: np.ndarray) -> np.ndarray:
-    """Her satırı kendi uzunluğuna böler (L2 normalizasyonu)."""
-    vectors = np.asarray(vectors, dtype=np.float32)
-    lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
-    return np.ascontiguousarray(vectors / np.maximum(lengths, 1e-12))
