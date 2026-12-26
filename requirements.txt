@@ -2,6 +2,7 @@
 
 # Uygulama
 faiss-cpu==1.16.1
+matplotlib==3.11.2
 numpy>=2.0,<3
 sentence-transformers==6.3.0
 streamlit==1.69.0

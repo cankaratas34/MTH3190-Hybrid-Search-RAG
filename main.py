@@ -5,6 +5,7 @@
     python main.py ask "soru"           soruyu kaynak göstererek cevaplar
     python main.py search "sorgu"       arama yapar
     python main.py evaluate             yöntemleri test sorgularında karşılaştırır
+    python main.py experiments          rapordaki deneyleri ve grafikleri üretir
 """
 
 from __future__ import annotations
@@ -36,9 +37,13 @@ def run_prepare(_: argparse.Namespace) -> None:
 
 
 def run_app(_: argparse.Namespace) -> None:
-    subprocess.run(
-        [sys.executable, "-m", "streamlit", "run", "app.py"], cwd=ROOT_DIR, check=False
-    )
+    print("Arayüz açılıyor: http://localhost:8501 (kapatmak için Ctrl+C)")
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "streamlit", "run", "app.py"], cwd=ROOT_DIR, check=False
+        )
+    except KeyboardInterrupt:
+        print("Arayüz kapatıldı.")
 
 
 def run_ask(args: argparse.Namespace) -> None:
@@ -119,6 +124,17 @@ def run_evaluate(args: argparse.Namespace) -> None:
     print("\nSorgu bazındaki skorlar results/ klasörüne kaydedildi.")
 
 
+def run_all_experiments(_: argparse.Namespace) -> None:
+    # Grafik kütüphanesi yalnızca bu komutta gerekir.
+    from experiments.plots import draw_all
+    from experiments.runner import run_experiments
+
+    results = run_experiments()
+    logger.info("5/5 Grafikler çiziliyor...")
+    draw_all(results)
+    logger.info("Bitti: results/experiments.json ve docs/figures/")
+
+
 def _print_table(results: list[EvaluationResult]) -> None:
     columns = list(results[0].means)
     print(f"{'Yöntem':<12}" + "".join(f"{name:>12}" for name in columns) + f"{'ms/sorgu':>12}")
@@ -160,6 +176,11 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--method", choices=METHODS, help="tek yöntem (varsayılan: hepsi)")
     evaluate.add_argument("--split", choices=SPLITS, default="test", help="sorgu bölümü")
     evaluate.set_defaults(handler=run_evaluate)
+
+    experiments = commands.add_parser(
+        "experiments", help="rapordaki deneyleri ve grafikleri yeniden üretir (yaklaşık 1 saat)"
+    )
+    experiments.set_defaults(handler=run_all_experiments)
     return parser
 
 
@@ -169,7 +190,8 @@ def _configure_output() -> None:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
-    logging.getLogger("hybrid_search").setLevel(logging.INFO)
+    for package in ("hybrid_search", "experiments"):
+        logging.getLogger(package).setLevel(logging.INFO)
     logger.setLevel(logging.INFO)
     # Hugging Face'in Windows'a özgü, sonucu etkilemeyen önbellek uyarısı.
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")

@@ -8,12 +8,16 @@ showEmailPrompt = false
 # Geliştiriciye yönelik "Deploy" düğmesi gizlenir.
 toolbarMode = "minimal"
 
+[logger]
+# Adresi main.py yazar; Streamlit'in karşılama metni gizlenir.
+hideWelcomeMessage = true
+
 [browser]
 gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#6B3FA0"
+primaryColor = "#6232A0"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F3F4F8"
 textColor = "#1C2433"

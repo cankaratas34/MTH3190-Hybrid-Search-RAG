@@ -16,7 +16,8 @@ modeliyle kaynak göstererek cevap yazar (RAG).
 | Dense arama (Sentence-Transformers + FAISS) | tamam |
 | Reciprocal Rank Fusion (sıfırdan) ve cross-encoder | tamam |
 | RAG ve web arayüzü | tamam |
-| Deneyler ve teknik rapor | yapılacak |
+| Deneyler ve istatistiksel karşılaştırma | tamam |
+| Teknik rapor | yapılacak |
 
 ## Gereksinimler
 
@@ -74,6 +75,7 @@ python main.py app
 
 - **Soru sor:** soruyu cevaplar, her cümlenin yanında kaynağını gösterir.
 - **Yöntemleri karşılaştır:** BM25, dense ve hibrit listeleri yan yana gösterir.
+- **Başarım:** deney sonuçlarını ve grafikleri gösterir.
 
 Koleksiyon İngilizce olduğu için sorular ve sorgular da İngilizce yazılır.
 
@@ -104,7 +106,7 @@ python -m pytest
 
 ## Cevap nasıl üretiliyor?
 
-1. Soru koleksiyonun konusu dışındaysa (en yakın dokümanın kosinüs benzerliği 0,60'ın
+1. Soru koleksiyonun konusu dışındaysa (en yakın dokümanın kosinüs benzerliği 0.60'ın
    altındaysa) dil modeline hiç sorulmaz.
 2. Hibrit aramanın ilk 4 dokümanından, soruyla en ilgili 3'er cümle seçilir.
 3. `Qwen/Qwen3.5-0.8B` modeli cevabı yalnızca bu cümlelere dayanarak yazar.
@@ -122,18 +124,33 @@ Hugging Face'ten indirilir; yanıt gelmezse program BEIR'in kendi sunucusunu den
 
 ## Sonuçlar
 
-300 test sorgusu:
+300 test sorgusu. Parametreler yalnızca train sorgularıyla seçildi.
 
 | Yöntem | NDCG@10 | MAP | Recall@10 | Recall@100 |
 |---|---|---|---|---|
 | BM25 | 0.6827 | 0.6404 | 0.8168 | 0.9276 |
 | Dense | 0.7127 | 0.6736 | 0.8362 | 0.9417 |
-| **Hibrit (RRF)** | **0.7286** | **0.6858** | **0.8612** | **0.9683** |
-| Hibrit + CE | 0.7060 | 0.6605 | 0.8518 | 0.9683 |
+| **Hibrit (RRF)** | 0.7286 | 0.6858 | **0.8612** | **0.9683** |
+| Hibrit (ağırlıklı, dense 0.6) | **0.7347** | **0.6959** | 0.8596 | 0.9667 |
+| Hibrit + CE (ilk 20 aday) | 0.7060 | 0.6605 | 0.8518 | 0.9683 |
 
-- BM25: k1 = 1.2, b = 0.75. Dense: `BAAI/bge-small-en-v1.5`. RRF: k = 60.
-- Hibrit + CE: hibrit aramanın ilk 20 sonucu `ms-marco-MiniLM-L6-v2` ile yeniden sıralanır.
-- MAP, sorgu başına ilk 100 sonuç üzerinden hesaplanır.
+![Sorgu türlerine göre başarım](docs/figures/sorgu_turleri.png)
+
+- Hibrit arama BM25'ten anlamlı ölçüde iyi (p < 0.001). Dense'e göre 0.016 önde, ama bu
+  fark istatistiksel olarak anlamlı değil (p = 0.34).
+- Sorgu ile doğru doküman az kelime paylaşınca BM25 0.385'e düşüyor, dense 0.482'de,
+  hibrit 0.479'da kalıyor. Kelimeler tuttuğunda ise en iyisi BM25 (0.968).
+- Sorgular eş anlamlı kelimelerle yazılınca BM25 0.075, dense 0.017 kaybediyor.
+- Cross-encoder bu koleksiyonda fayda sağlamadı: hibrit listede skor düştü, BM25
+  listesinde az arttı; iki değişim de istatistiksel olarak anlamlı değil.
+
+p değerleri eşleştirilmiş rastgeleleştirme testinden gelir ve Holm yöntemiyle
+düzeltilmiştir. MAP, sorgu başına ilk 100 sonuç üzerinden hesaplanır. Bütün sayılar
+`results/experiments.json` dosyasındadır; yeniden üretmek için (yaklaşık 1 saat):
+
+```
+python main.py experiments
+```
 
 ## Proje yapısı
 
@@ -155,7 +172,7 @@ hybrid_search/
   retrieval/encoder.py           metni vektöre çeviren model
   retrieval/embedding_store.py   doküman vektörlerini saklama
   retrieval/dense.py             FAISS ile kosinüs araması
-  retrieval/fusion.py            Reciprocal Rank Fusion
+  retrieval/fusion.py            RRF ve ağırlıklı skor birleştirme
   retrieval/hybrid.py            BM25 ve dense'i paralel çalıştırma
   retrieval/reranker.py          cross-encoder ile yeniden sıralama
   rag/context.py                 konu kontrolü ve bağlam seçimi
@@ -165,7 +182,15 @@ hybrid_search/
   ui/styles.py                   arayüzün renkleri ve stilleri
   ui/rank_links.py               yöntem karşılaştırma çizimi
   evaluation/metrics.py          NDCG, MAP, Recall
+  evaluation/significance.py     anlamlılık testi ve güven aralığı
   evaluation/evaluator.py        yöntemleri sorgular üzerinde puanlama
+experiments/
+  studies.py                     deneyler
+  query_groups.py                sorguları türlerine ayırma, eş anlamlı yazım
+  rag_study.py                   RAG ölçümleri
+  plots.py                       grafikler
+  synonyms.json                  eş anlamlı deneyinin sözlüğü
 tests/                           testler
 results/                         değerlendirme çıktıları
+docs/                            grafikler ve ekran görüntüsü
 ```

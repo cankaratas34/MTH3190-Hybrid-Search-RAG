@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from html import escape
 
 import streamlit as st
 
+from hybrid_search.config import RESULTS_DIR, ROOT_DIR
 from hybrid_search.dataset import SciFactLoader
 from hybrid_search.engine import SearchEngine
 from hybrid_search.errors import HybridSearchError
@@ -23,6 +25,12 @@ EXAMPLE_QUERIES = (
     "does eating less sugar protect the heart",
     "heart attack prevention",
     "p16INK4A aging",
+)
+FIGURES = (
+    ("yontem_karsilastirma", "Yöntemlerin genel başarımı"),
+    ("sorgu_turleri", "Kelimeler tutmadığında ne oluyor?"),
+    ("yeniden_siralama", "Cross-encoder'ın katkısı"),
+    ("parametreler", "Parametre taraması (train sorguları)"),
 )
 
 
@@ -44,11 +52,15 @@ def main() -> None:
     )
     try:
         engine = load_engine()
-        ask_tab, compare_tab = st.tabs(["Soru sor", "Yöntemleri karşılaştır"])
+        ask_tab, compare_tab, results_tab = st.tabs(
+            ["Soru sor", "Yöntemleri karşılaştır", "Başarım"]
+        )
         with ask_tab:
             show_question_page(engine)
         with compare_tab:
             show_comparison_page(engine)
+        with results_tab:
+            show_results_page()
     except HybridSearchError as exc:
         st.error(str(exc))
 
@@ -153,6 +165,39 @@ def show_comparison_page(engine: SearchEngine) -> None:
             get_title=lambda doc_id: engine.document(doc_id).title,
         )
     )
+
+
+# --- Başarım ------------------------------------------------------------------
+
+
+def show_results_page() -> None:
+    """Deney sonuçlarını dosyadan okur; burada hesaplama yapılmaz."""
+    path = RESULTS_DIR / "experiments.json"
+    if not path.is_file():
+        st.info("Henüz deney sonucu yok. Üretmek için: python main.py experiments")
+        return
+
+    comparison = json.loads(path.read_text(encoding="utf-8"))["comparison"]
+    st.write(
+        f"{comparison['query_count']} test sorgusunda, alakalılık etiketleri hazır "
+        "SciFact koleksiyonuyla ölçüldü. Değerler 0 ile 1 arasında, yüksek olan daha iyi."
+    )
+    st.table(
+        [
+            {"Yöntem": name}
+            | {
+                metric: f"{value:.4f}"
+                for metric, value in scores.items()
+                if metric != "ndcg_interval"
+            }
+            for name, scores in comparison["methods"].items()
+        ]
+    )
+    for name, heading in FIGURES:
+        figure = ROOT_DIR / "docs" / "figures" / f"{name}.png"
+        if figure.is_file():
+            st.subheader(heading)
+            st.image(str(figure), width="content" if name == "yeniden_siralama" else "stretch")
 
 
 # --- Ortak ---------------------------------------------------------------------

@@ -1,0 +1,1222 @@
+{
+  "tuning": {
+    "query_count": 809,
+    "bm25": {
+      "k1": [
+        0.4,
+        0.8,
+        1.2,
+        1.6,
+        2.0,
+        2.4
+      ],
+      "b": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "ndcg": [
+        [
+          0.6784515973268129,
+          0.6845251094960889,
+          0.6843996315051922,
+          0.6849328551110053,
+          0.6841695046762869
+        ],
+        [
+          0.6874228566602417,
+          0.6932901295148958,
+          0.6960069316949675,
+          0.6942858370442548,
+          0.6899587173107911
+        ],
+        [
+          0.6915059302634708,
+          0.6972054616144929,
+          0.6972823605870935,
+          0.6941507909233982,
+          0.6947726363242815
+        ],
+        [
+          0.6859665658443101,
+          0.6923093383223516,
+          0.6952241260507783,
+          0.6938796437083282,
+          0.6895279653964133
+        ],
+        [
+          0.682312104319923,
+          0.6907994060721532,
+          0.6895966304141021,
+          0.6909862862907586,
+          0.6907759621815553
+        ],
+        [
+          0.6785329835540118,
+          0.6863335477374506,
+          0.6905409581526613,
+          0.6873743232318794,
+          0.6828856871017417
+        ]
+      ],
+      "best": {
+        "k1": 1.2,
+        "b": 0.5
+      }
+    },
+    "rrf": {
+      "k": [
+        0,
+        5,
+        10,
+        20,
+        40,
+        60,
+        100,
+        200
+      ],
+      "ndcg": [
+        0.7579672126065579,
+        0.7592994488755413,
+        0.7563606529374339,
+        0.7536952490666816,
+        0.7502596104482161,
+        0.7491467165804089,
+        0.7479497488796325,
+        0.7474154353714527
+      ],
+      "best": 5
+    },
+    "weighted": {
+      "dense_weight": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "ndcg": [
+        0.6941507909233982,
+        0.7100244844293145,
+        0.7259736015158532,
+        0.7413924553132222,
+        0.7528406560905094,
+        0.7616296701852726,
+        0.7677705167821721,
+        0.7669014885154627,
+        0.7617198574102975,
+        0.755393760838264,
+        0.7469421895117045
+      ],
+      "best": 0.6
+    }
+  },
+  "tuned_on_test": {
+    "BM25": {
+      "default_ndcg": 0.6827331233539227,
+      "tuned_ndcg": 0.6785930125025106,
+      "p_value": 0.3194680531946805
+    },
+    "Hibrit (RRF)": {
+      "default_ndcg": 0.7286416376373804,
+      "tuned_ndcg": 0.7301258054365106,
+      "p_value": 0.7952204779522047
+    }
+  },
+  "comparison": {
+    "query_count": 300,
+    "methods": {
+      "BM25": {
+        "NDCG@10": 0.6827331233539227,
+        "MAP": 0.6403500721721229,
+        "Recall@10": 0.8168333333333334,
+        "Recall@100": 0.9275555555555555,
+        "ndcg_interval": [
+          0.6387091319639059,
+          0.7258177761366049
+        ]
+      },
+      "Dense": {
+        "NDCG@10": 0.7127069247605036,
+        "MAP": 0.6736060485207017,
+        "Recall@10": 0.8362222222222222,
+        "Recall@100": 0.9416666666666667,
+        "ndcg_interval": [
+          0.6691099938717612,
+          0.7556007082343036
+        ]
+      },
+      "Hibrit (RRF)": {
+        "NDCG@10": 0.7286416376373804,
+        "MAP": 0.6857966825713029,
+        "Recall@10": 0.8612222222222222,
+        "Recall@100": 0.9683333333333334,
+        "ndcg_interval": [
+          0.6870210133591981,
+          0.7688726918582637
+        ]
+      },
+      "Hibrit (ağırlıklı)": {
+        "NDCG@10": 0.734670908806719,
+        "MAP": 0.6958674620361933,
+        "Recall@10": 0.8595555555555556,
+        "Recall@100": 0.9666666666666667,
+        "ndcg_interval": [
+          0.6925791895822289,
+          0.7753197669184805
+        ]
+      },
+      "Hibrit + CE": {
+        "NDCG@10": 0.7059520810028191,
+        "MAP": 0.6604503602833397,
+        "Recall@10": 0.8517777777777777,
+        "Recall@100": 0.9683333333333334,
+        "ndcg_interval": [
+          0.6632099393168169,
+          0.747361647698051
+        ]
+      }
+    },
+    "tests": [
+      {
+        "first": "Hibrit (RRF)",
+        "second": "BM25",
+        "difference": 0.04590851428345777,
+        "p_value": 9.999000099990002e-05,
+        "p_holm": 0.0004999500049995
+      },
+      {
+        "first": "Hibrit (RRF)",
+        "second": "Dense",
+        "difference": 0.015934712876876866,
+        "p_value": 0.16898310168983102,
+        "p_holm": 0.33796620337966204
+      },
+      {
+        "first": "Dense",
+        "second": "BM25",
+        "difference": 0.029973801406580902,
+        "p_value": 0.06409359064093591,
+        "p_holm": 0.25637436256374363
+      },
+      {
+        "first": "Hibrit (RRF)",
+        "second": "Hibrit (ağırlıklı)",
+        "difference": -0.006029271169338601,
+        "p_value": 0.4420557944205579,
+        "p_holm": 0.4420557944205579
+      },
+      {
+        "first": "Hibrit (RRF)",
+        "second": "Hibrit + CE",
+        "difference": 0.022689556634561292,
+        "p_value": 0.08649135086491351,
+        "p_holm": 0.25947405259474055
+      }
+    ]
+  },
+  "overlap": [
+    {
+      "group": "Düşük (en çok %50)",
+      "query_count": 119,
+      "ndcg": {
+        "BM25": 0.3853742316770149,
+        "Dense": 0.4823758877631325,
+        "Hibrit (RRF)": 0.4794259806794339,
+        "Hibrit (ağırlıklı)": 0.4986394851008311,
+        "Hibrit + CE": 0.44753212149441773
+      },
+      "intervals": {
+        "BM25": [
+          0.3222360096330633,
+          0.4532372518250739
+        ],
+        "Dense": [
+          0.40970975601078496,
+          0.5567564863681975
+        ],
+        "Hibrit (RRF)": [
+          0.4122545985608244,
+          0.5485861753791029
+        ],
+        "Hibrit (ağırlıklı)": [
+          0.42781497357573034,
+          0.5721177599314015
+        ],
+        "Hibrit + CE": [
+          0.3780524495970514,
+          0.5165515652733154
+        ]
+      },
+      "tests": [
+        {
+          "first": "Dense",
+          "second": "BM25",
+          "difference": 0.0970016560861176,
+          "p_value": 0.0032996700329967,
+          "p_holm": 0.0065993400659934
+        },
+        {
+          "first": "Hibrit (RRF)",
+          "second": "BM25",
+          "difference": 0.09405174900241903,
+          "p_value": 9.999000099990002e-05,
+          "p_holm": 0.00029997000299970003
+        },
+        {
+          "first": "Hibrit (RRF)",
+          "second": "Dense",
+          "difference": -0.0029499070836985775,
+          "p_value": 0.9062093790620938,
+          "p_holm": 0.9062093790620938
+        }
+      ]
+    },
+    {
+      "group": "Orta (%50-80)",
+      "query_count": 118,
+      "ndcg": {
+        "BM25": 0.830021404062274,
+        "Dense": 0.8355479786482517,
+        "Hibrit (RRF)": 0.8625479950729794,
+        "Hibrit (ağırlıklı)": 0.8597495923280578,
+        "Hibrit + CE": 0.8293681735056518
+      },
+      "intervals": {
+        "BM25": [
+          0.7824518926148882,
+          0.8758396317988896
+        ],
+        "Dense": [
+          0.7824082708787153,
+          0.8846903842871905
+        ],
+        "Hibrit (RRF)": [
+          0.8151663564020748,
+          0.9068168216406768
+        ],
+        "Hibrit (ağırlıklı)": [
+          0.8137632164026225,
+          0.9031687275973714
+        ],
+        "Hibrit + CE": [
+          0.7823912154048809,
+          0.8748284195323012
+        ]
+      },
+      "tests": [
+        {
+          "first": "Dense",
+          "second": "BM25",
+          "difference": 0.005526574585977717,
+          "p_value": 0.795020497950205,
+          "p_holm": 0.795020497950205
+        },
+        {
+          "first": "Hibrit (RRF)",
+          "second": "BM25",
+          "difference": 0.03252659101070543,
+          "p_value": 0.0165983401659834,
+          "p_holm": 0.049795020497950204
+        },
+        {
+          "first": "Hibrit (RRF)",
+          "second": "Dense",
+          "difference": 0.027000016424727713,
+          "p_value": 0.05119488051194881,
+          "p_holm": 0.10238976102389762
+        }
+      ]
+    },
+    {
+      "group": "Yüksek (%80 üstü)",
+      "query_count": 63,
+      "ndcg": {
+        "BM25": 0.9685377421787891,
+        "Dense": 0.9176934175213429,
+        "Hibrit (RRF)": 0.9485735900277769,
+        "Hibrit (ağırlıklı)": 0.9462336828619999,
+        "Hibrit + CE": 0.9629183709419542
+      },
+      "intervals": {
+        "BM25": [
+          0.935095800872643,
+          0.9943559618141506
+        ],
+        "Dense": [
+          0.8612127555893516,
+          0.9652673781187923
+        ],
+        "Hibrit (RRF)": [
+          0.9089316781119372,
+          0.9823073076864691
+        ],
+        "Hibrit (ağırlıklı)": [
+          0.9000111318415306,
+          0.9824252263605456
+        ],
+        "Hibrit + CE": [
+          0.9195320487055381,
+          0.9948744929361748
+        ]
+      },
+      "tests": [
+        {
+          "first": "Dense",
+          "second": "BM25",
+          "difference": -0.05084432465744615,
+          "p_value": 0.0382961703829617,
+          "p_holm": 0.08549145085491451
+        },
+        {
+          "first": "Hibrit (RRF)",
+          "second": "BM25",
+          "difference": -0.019964152151012216,
+          "p_value": 0.22037796220377961,
+          "p_holm": 0.22037796220377961
+        },
+        {
+          "first": "Hibrit (RRF)",
+          "second": "Dense",
+          "difference": 0.030880172506433934,
+          "p_value": 0.028497150284971504,
+          "p_holm": 0.08549145085491451
+        }
+      ]
+    }
+  ],
+  "synonyms": {
+    "query_count": 216,
+    "methods": {
+      "BM25": {
+        "original": 0.6973913011926851,
+        "synonym": 0.6226626479722251,
+        "p_value": 9.999000099990002e-05
+      },
+      "Dense": {
+        "original": 0.7318074739650154,
+        "synonym": 0.7152323287718872,
+        "p_value": 0.035396460353964605
+      },
+      "Hibrit (RRF)": {
+        "original": 0.7392755214871028,
+        "synonym": 0.7009437329000662,
+        "p_value": 0.001999800019998
+      }
+    },
+    "examples": [
+      {
+        "original": "0-dimensional biomaterials show inductive properties.",
+        "synonym": "0-dimensional biomaterials demonstrate inductive properties."
+      },
+      {
+        "original": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+        "synonym": "1,000 genomes project enables mapping of genetic sequence variation consisting of uncommon variants with larger penetrance effects than widespread variants."
+      },
+      {
+        "original": "5% of perinatal mortality is due to low birth weight.",
+        "synonym": "5% of perinatal death rate is due to low neonatal body mass."
+      },
+      {
+        "original": "A deficiency of vitamin B12 increases blood levels of homocysteine.",
+        "synonym": "A insufficiency of vitamin B12 raises blood levels of homocysteine."
+      },
+      {
+        "original": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+        "synonym": "A high microerythrocyte count increases vulnerability to serious low red blood cell count in homozygous alpha (+)- thalassemia trait subjects."
+      }
+    ],
+    "tests": [
+      {
+        "first": "Dense",
+        "second": "BM25",
+        "difference": 0.0925696807996621,
+        "p_value": 9.999000099990002e-05,
+        "p_holm": 0.00029997000299970003
+      },
+      {
+        "first": "Hibrit (RRF)",
+        "second": "BM25",
+        "difference": 0.07828108492784103,
+        "p_value": 9.999000099990002e-05,
+        "p_holm": 0.00029997000299970003
+      },
+      {
+        "first": "Hibrit (RRF)",
+        "second": "Dense",
+        "difference": -0.014288595871821075,
+        "p_value": 0.44055594440555945,
+        "p_holm": 0.44055594440555945
+      }
+    ]
+  },
+  "reranking": {
+    "depths": [
+      5,
+      10,
+      20,
+      50
+    ],
+    "first_stages": {
+      "BM25": {
+        "before": 0.6827331233539227,
+        "after": [
+          0.6898089808048775,
+          0.6892175706281566,
+          0.6949586025120167,
+          0.6874008618638375
+        ],
+        "p_values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "Hibrit (RRF)": {
+        "before": 0.7286416376373804,
+        "after": [
+          0.718066798463565,
+          0.711598699643999,
+          0.7059520810028191,
+          0.696224557695184
+        ],
+        "p_values": [
+          0.27347265273472654,
+          0.25947405259474055,
+          0.25947405259474055,
+          0.101989801019898
+        ]
+      }
+    }
+  },
+  "examples": {
+    "dense_wins": [
+      {
+        "query": "Vitamin D deficiency effects the term of delivery.",
+        "relevant": [
+          "Association between maternal serum 25-hydroxyvitamin D level and pregnancy and neonatal outcomes: systematic review and meta-analysis of observational studies."
+        ],
+        "ranks": {
+          "BM25": 17,
+          "Dense": 1,
+          "Hibrit (RRF)": 5
+        }
+      },
+      {
+        "query": "Silencing of Bcl2 is important for the maintenance and progression of tumors.",
+        "relevant": [
+          "Antiapoptotic BCL-2 is required for maintenance of a model leukemia."
+        ],
+        "ranks": {
+          "BM25": 56,
+          "Dense": 1,
+          "Hibrit (RRF)": 8
+        }
+      },
+      {
+        "query": "The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.",
+        "relevant": [
+          "Is autoimmunity the Achilles' heel of cancer immunotherapy?"
+        ],
+        "ranks": {
+          "BM25": 10,
+          "Dense": 1,
+          "Hibrit (RRF)": 2
+        }
+      },
+      {
+        "query": "aPKCz causes tumour enhancement by affecting glutamine metabolism.",
+        "relevant": [
+          "Control of Nutrient Stress-Induced Metabolic Reprogramming by PKCζ in Tumorigenesis"
+        ],
+        "ranks": {
+          "BM25": 9,
+          "Dense": 1,
+          "Hibrit (RRF)": 2
+        }
+      }
+    ],
+    "bm25_wins": [
+      {
+        "query": "Venules have a thinner or absent smooth layer compared to arterioles.",
+        "relevant": [
+          "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue."
+        ],
+        "ranks": {
+          "BM25": 1,
+          "Dense": null,
+          "Hibrit (RRF)": 16
+        }
+      },
+      {
+        "query": "Ivermectin is used to treat onchocerciasis.",
+        "relevant": [
+          "“Rapid-Impact Interventions”: How a Policy of Integrated Control for Africa's Neglected Tropical Diseases Could Benefit the Poor"
+        ],
+        "ranks": {
+          "BM25": 1,
+          "Dense": 59,
+          "Hibrit (RRF)": 5
+        }
+      },
+      {
+        "query": "LDL cholesterol has no involvement in the development of cardiovascular disease.",
+        "relevant": [
+          "LDL-cholesterol concentrations: a genome-wide association study"
+        ],
+        "ranks": {
+          "BM25": 1,
+          "Dense": 10,
+          "Hibrit (RRF)": 4
+        }
+      },
+      {
+        "query": "CCL19 is absent within dLNs.",
+        "relevant": [
+          "Immobilized chemokine fields and soluble chemokine gradients cooperatively shape migration patterns of dendritic cells."
+        ],
+        "ranks": {
+          "BM25": 1,
+          "Dense": 9,
+          "Hibrit (RRF)": 1
+        }
+      }
+    ],
+    "all_fail": [
+      {
+        "query": "0-dimensional biomaterials show inductive properties.",
+        "relevant": [
+          "New opportunities: the use of nanotechnologies to manipulate and track stem cells."
+        ],
+        "ranks": {
+          "BM25": null,
+          "Dense": 14,
+          "Hibrit (RRF)": 36
+        }
+      },
+      {
+        "query": "5% of perinatal mortality is due to low birth weight.",
+        "relevant": [
+          "Estimates of global prevalence of childhood underweight in 1990 and 2015."
+        ],
+        "ranks": {
+          "BM25": 89,
+          "Dense": 33,
+          "Hibrit (RRF)": 29
+        }
+      },
+      {
+        "query": "Aspirin inhibits the production of PGE2.",
+        "relevant": [
+          "Cyclooxygenase-Dependent Tumor Growth through Evasion of Immunity"
+        ],
+        "ranks": {
+          "BM25": 80,
+          "Dense": 12,
+          "Hibrit (RRF)": 19
+        }
+      },
+      {
+        "query": "DMRT1 is a sex-determining gene that is epigenetically regulated by the MHM region.",
+        "relevant": [
+          "Somatic sex identity is cell-autonomous in the chicken"
+        ],
+        "ranks": {
+          "BM25": 18,
+          "Dense": null,
+          "Hibrit (RRF)": 50
+        }
+      }
+    ],
+    "all_fail_count": 25
+  },
+  "rag": {
+    "source_retrieval": {
+      "BM25": 0.75,
+      "Dense": 0.7433333333333333,
+      "Hibrit (RRF)": 0.78,
+      "Hibrit (ağırlıklı)": 0.7866666666666666
+    },
+    "topic_check": {
+      "on_topic_count": 300,
+      "on_topic_accepted": 1.0,
+      "off_topic_count": 30,
+      "off_topic_rejected": 0.8333333333333334
+    },
+    "answers": {
+      "sample_size": 50,
+      "answered": 0.58,
+      "sentences_with_source": 0.6875,
+      "relevant_cited_when_retrieved": 0.625,
+      "relevant_retrieved": 0.72,
+      "mean_seconds": 18.822,
+      "records": [
+        {
+          "question": "Is it true that IRG1 has antiviral effects against neurotropic viruses?",
+          "answer": [
+            {
+              "text": "Yes, IRG1 has antiviral effects against neurotropic viruses, as demonstrated by the study showing that it mediates antiviral effects against different neurotropic viruses in cortical neurons.",
+              "citations": []
+            }
+          ],
+          "seconds": 17.7,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Individuals with low serum vitamin D concentrations have increased risk of multiple sclerosis?",
+          "answer": [],
+          "seconds": 19.5,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Synaptic activity enhances local release of brain derived neurotrophic factor from postsynaptic dendrites?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts indicate that synaptic activity enhances local release of brain-derived neurotrophic factor (BDNF) from postsynaptic dendrites, as evidenced by the structural homeostasis of dendritic geometry and the role of protein kinase A in modulating this process.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 21.6,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Combining phosphatidylinositide 3-kinase and MEK 1/2 inhibitors is effective at treating KRAS mutant tumors?",
+          "answer": [
+            {
+              "text": "Yes, combining PI3K and MEK inhibitors is effective at treating KRAS mutant tumors, as demonstrated by synergistic cell death in mouse lung cancers driven by mutant Kras and in KRAS-mutant pancreatic cancer cell lines.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ],
+          "seconds": 19.3,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that N-terminal cleavage increases success identifying transcription start sites?",
+          "answer": [],
+          "seconds": 12.4,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Mercaptopurine is anabolized into the inactive methylmercaptopurine by thiopurine methyltrasnferase (TPMT)?",
+          "answer": [],
+          "seconds": 32.0,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that In mouse models, the loss of CSF1R facilitates MOZ-TIF2-induced leuekmogenesis?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts indicate that in mouse models, the loss of CSF1R facilitates MOZ-TIF2-induced leukemiaogenesis.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 15.2,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Exposure to fine particulate air pollution is relate to anxiety prevalence?",
+          "answer": [],
+          "seconds": 14.1,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Macropinocytosis contributes to a cell's supply of amino acids via the intracellular uptake of protein?",
+          "answer": [
+            {
+              "text": "Yes, Macropinocytosis contributes to a cell's supply of amino acids via the intracellular uptake of protein, as demonstrated by the suppression of this uptake mechanism when mTORC1 activation is present.",
+              "citations": [
+                2
+              ]
+            }
+          ],
+          "seconds": 18.4,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that High levels of copeptin decrease risk of diabetes?",
+          "answer": [
+            {
+              "text": "No, High levels of copeptin do not decrease the risk of diabetes; rather, the study indicates that copeptin is a marker that increases in response to water deprivation and excess in healthy subjects, which is not a protective mechanism against diabetes.",
+              "citations": []
+            }
+          ],
+          "seconds": 22.7,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Alizarin forms hydrogen bonds with residues involved in PGAM1 substrate binding?",
+          "answer": [],
+          "seconds": 17.6,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that CCL19 is absent within dLNs?",
+          "answer": [
+            {
+              "text": "No, CCL19 is not absent within dendritic cells (DCs); rather, soluble CCL19 functions as a second CCR7 ligand that forms soluble gradients and is required for the trafficking of DCs to the CCR7 ligand CCL19.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 23.7,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Most termination events in Okazaki fragments are sequence specific?",
+          "answer": [],
+          "seconds": 20.6,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that There is an inverse relationship between hip fractures and statin use?",
+          "answer": [],
+          "seconds": 10.2,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Dexamethasone decreases risk of postoperative bleeding?",
+          "answer": [
+            {
+              "text": "No, the abstracts do not support the claim that dexamethasone decreases the risk of postoperative bleeding; instead, they indicate that it is associated with an increased risk of bleeding in children undergoing tonsillectomy.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 21.4,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that The genomic aberrations found in matasteses are very similar to those found in the primary tumor?",
+          "answer": [
+            {
+              "text": "No, the genomic aberrations found in metastases are not necessarily very similar to those found in the primary tumor, as the abstracts indicate that genomic aberrations occur frequently in mouse embryonic stem cells of various mouse strains and add in mouse iPSCs of various cell origins and derivation techniques, which makes comparisons between normal and aberrant cells unintentionally conducted.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 24.6,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Chronic aerobic exercise alters endothelial function, improving vasodilating mechanisms mediated by NO?",
+          "answer": [
+            {
+              "text": "Yes, the provided abstracts confirm that chronic aerobic exercise alters endothelial function by increasing the production of nitric oxide (NO) and decreasing endothelin-1 (ET-1), thereby improving vasodilating mechanisms.",
+              "citations": [
+                1,
+                2,
+                4
+              ]
+            }
+          ],
+          "seconds": 17.8,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Non-invasive ventilation use should be decreased if there is inadequate response to conventional treatment?",
+          "answer": [],
+          "seconds": 10.8,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Articles published in open access format are more likely to be cited than traditional journals?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts indicate that open-access articles are more likely to be cited than traditional journals, with self-archived articles cited less often than OA articles from the same journal.",
+              "citations": []
+            }
+          ],
+          "seconds": 15.9,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk for dementia?",
+          "answer": [],
+          "seconds": 17.1,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that The loss of the TET protein functions may have dire biological consequences, such as myeloid cancers?",
+          "answer": [
+            {
+              "text": "Yes, the loss of the TET protein functions may have dire biological consequences, such as myeloid cancers, because TET2 is required to resolve inflammation by recruiting Hdac2 to specifically repress IL-6 transcription during inflammation resolution in innate myeloid cells.",
+              "citations": []
+            }
+          ],
+          "seconds": 20.9,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that The amount of publicly available DNA data doubles every 10 years?",
+          "answer": [],
+          "seconds": 8.4,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Golli-deficient T-cells prefer to differentiate into an anergic phenotype in the adaptive immune response when there are increased levels of Ca2+ in the cytosol?",
+          "answer": [
+            {
+              "text": "No, it is not true that Golli-deficient T-cells prefer to differentiate into an anergic phenotype in the adaptive immune response when there are increased levels of Ca2+ in the cytosol; rather, Golli-deficient T-cells are hyperproliferative and show enhanced calcium entry upon T cell receptor stimulation.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 23.7,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Lymphadenopathy is observed in knockin mouse lacking the SHP-2 MAPK pathway?",
+          "answer": [],
+          "seconds": 34.7,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Participating in six months of physical activity improves cognitive functioning?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts indicate that participating in six months of physical activity improves cognitive functioning in older adults at risk for Alzheimer's disease.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 16.3,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that The minor G allele of FOXO3 is related to more severe symptoms of Crohn's Disease?",
+          "answer": [
+            {
+              "text": "No, the minor G allele of FOXO3A is not related to more severe symptoms of Crohn's Disease; rather, it is associated with a milder course of the disease.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 18.3,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that High dietary calcium intakes are unnecessary for prevention of secondary hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter?",
+          "answer": [],
+          "seconds": 23.0,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Ivermectin is used to treat lymphatic filariasis?",
+          "answer": [
+            {
+              "text": "No, Ivermectin is not used to treat lymphatic filariasis.",
+              "citations": []
+            }
+          ],
+          "seconds": 12.0,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that FoxO3a activation in neuronal death is mediated by reactive oxygen species (ROS)?",
+          "answer": [],
+          "seconds": 11.7,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Autophagy declines in aged organisms?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that autophagy declines in aged organisms, with studies showing that protein levels of key autophagy-related proteins (such as Omi/HtrA2) and receptor abundance decrease as rats age, and that maintaining efficient autophagic activity prevents the functional loss characteristic of aging.",
+              "citations": []
+            }
+          ],
+          "seconds": 23.0,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that PGE 2 promotes intestinal tumor growth by altering the expression of tumor suppressing and DNA repair genes?",
+          "answer": [
+            {
+              "text": "Yes, prostaglandin E2 (PGE2) promotes intestinal tumor growth by silencing tumor-suppressor and DNA-repair genes through DNA methylation.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 15.6,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Less than 10% of the gabonese children with Schimmelpenning-Feuerstein-Mims syndrome (SFM) had a plasma lactate of more than 5mmol/L?",
+          "answer": [],
+          "seconds": 12.0,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that NFAT4 activation requires IP3R-mediated Ca2+ mobilization?",
+          "answer": [
+            {
+              "text": "No, NFAT4 activation does not require IP3R-mediated Ca2+ mobilization; instead, it is tightly linked to oscillations in nuclear Ca2+ levels.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 18.7,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Commelina yellow mottle virus' (ComYMV) genome consists of 7489 baise pairs?",
+          "answer": [],
+          "seconds": 18.2,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that The PPR MDA5 has two N-terminal CARD domains?",
+          "answer": [],
+          "seconds": 13.9,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that PD-1 triggering on monocytes reduces IL-10 production by monocytes?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that triggering PD-1 on monocytes by PD-L1 induces IL-10 production, which in turn impairs CD4+ T cell activation during HIV infection.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 19.2,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes?",
+          "answer": [
+            {
+              "text": "Yes, recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes, as these sites are identified as frequent mutation hotspots in cancer cells.",
+              "citations": []
+            }
+          ],
+          "seconds": 16.1,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that The extracellular domain of TMEM27 is cleaved in human beta cells?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that the extracellular domain of Tmem27 is cleaved in human beta cells.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "The first abstract explicitly states that Tmem27 forms dimers and its extracellular domain is glycosylated, cleaved, and shed from the plasma membrane of beta cells, and that transgenic mice with increased expression of Tmem27 exhibit increased beta cell mass.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 26.5,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation, delaying GABA neuron degeneration?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that APOE4 expression in human iPSC-derived neurons increases AlphaBeta production and tau phosphorylation, which delays GABA neuron degeneration.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 18.2,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that 0-dimensional biomaterials show inductive properties?",
+          "answer": [],
+          "seconds": 14.6,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Mice without IFN-γ or its receptor are resistant to EAM induced with α-MyHC/CFA?",
+          "answer": [
+            {
+              "text": "Yes, mice without the IFN-gamma receptor are resistant to EAM induced with α-MyHC/CFA.",
+              "citations": [
+                1
+              ]
+            },
+            {
+              "text": "This is supported by the finding that IFN-gammaR(-/-) mice develop lethal autoimmune myocarditis, whereas wild-type mice show a self-limiting disease course that resolves after 21 days.",
+              "citations": [
+                2,
+                3
+              ]
+            },
+            {
+              "text": "Furthermore, the study demonstrates that IFN-gamma suppresses EAM, and the abrogation of this suppression by CD11b+ monocytes specifically in IFN-gammaR(-/-) mice prevents the progression of the disease.",
+              "citations": [
+                1,
+                2
+              ]
+            }
+          ],
+          "seconds": 36.3,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection?",
+          "answer": [],
+          "seconds": 10.9,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Cells undergoing methionine restriction may activate miRNAs?",
+          "answer": [],
+          "seconds": 23.7,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that GATA-3 is important for hematopoietic stem cell (HSC) function?",
+          "answer": [
+            {
+              "text": "Yes, GATA-3 is important for hematopoietic stem cell (HSC) function, as it regulates their maintenance of quiescence and cell-cycle entry.",
+              "citations": []
+            }
+          ],
+          "seconds": 17.1,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that The PRR MDA5 has a central DExD/H RNA helices domain?",
+          "answer": [],
+          "seconds": 16.3,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that cSMAC formation enhances weak ligand signalling?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that cSMAC formation enhances weak ligand signaling by reducing the ability of the peptide to sustain T cell proliferation, as demonstrated by experiments showing that cSMAC formation reduced the stimulatory potency of the weak agonist.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 21.1,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that Pleiotropic coupling of GLP-1R to intracellular effectors promotes distinct profiles of cellular signaling?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that Pleiotropic coupling of GLP-1R to intracellular effectors promotes distinct profiles of cellular signaling, as demonstrated by the mapping of agonist effects onto three-dimensional models and the observation of pathway-specific responses in GLP-1R variants.",
+              "citations": []
+            }
+          ],
+          "seconds": 24.3,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that CR is associated with higher methylation age?",
+          "answer": [],
+          "seconds": 15.3,
+          "relevant_retrieved": false,
+          "relevant_cited": false
+        },
+        {
+          "question": "Is it true that Cell autonomous sex determination in somatic cells occurs in Passeriformes?",
+          "answer": [
+            {
+              "text": "Yes, the abstracts confirm that cell autonomous sex determination in somatic cells occurs in Passeriformes (birds), specifically demonstrating that avian somatic cells possess an inherent sex identity and that sexual differentiation is substantively cell autonomous.",
+              "citations": [
+                1
+              ]
+            }
+          ],
+          "seconds": 20.7,
+          "relevant_retrieved": true,
+          "relevant_cited": true
+        },
+        {
+          "question": "Is it true that There is no association between HNF4A mutations and diabetes risks?",
+          "answer": [
+            {
+              "text": "No, the abstracts do not support the claim that there is no association between HNF4A mutations and diabetes risks; they instead indicate that the mechanisms underlying this association remain unclear.",
+              "citations": []
+            }
+          ],
+          "seconds": 17.8,
+          "relevant_retrieved": true,
+          "relevant_cited": false
+        }
+      ]
+    }
+  }
+}
