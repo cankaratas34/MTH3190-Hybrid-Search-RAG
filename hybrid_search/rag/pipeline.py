@@ -65,6 +65,9 @@ class RagPipeline:
         sources = self.retrieve(question)
         return self.finish(question, "".join(self.stream(question, sources)), sources)
 
+    def is_on_topic(self, question: str) -> bool:
+        return self._context.is_on_topic(question)
+
     def retrieve(self, question: str) -> list[Source]:
         """Soruyla ilgili kaynaklar; soru konu dışındaysa boş liste."""
         return self._context.build(question)

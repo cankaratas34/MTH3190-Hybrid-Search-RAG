@@ -7,18 +7,18 @@ from concurrent.futures import ThreadPoolExecutor
 
 from hybrid_search.config import RETRIEVAL_DEPTH
 from hybrid_search.retrieval.base import Retriever, SearchResult
-from hybrid_search.retrieval.fusion import ReciprocalRankFusion
+from hybrid_search.retrieval.fusion import FusionMethod, ReciprocalRankFusion
 
 
 class HybridRetriever(Retriever):
-    """Aynı sorguyu birden fazla yönteme sorar, listeleri RRF ile birleştirir."""
+    """Aynı sorguyu birden fazla yönteme sorar, listeleri birleştirir (varsayılan: RRF)."""
 
     name = "Hibrit"
 
     def __init__(
         self,
         retrievers: Sequence[Retriever],
-        fusion: ReciprocalRankFusion | None = None,
+        fusion: FusionMethod | None = None,
         depth: int = RETRIEVAL_DEPTH,
     ) -> None:
         if len(retrievers) < 2:
@@ -32,7 +32,7 @@ class HybridRetriever(Retriever):
         if top_k <= 0:
             raise ValueError(f"top_k pozitif olmalı: {top_k}")
         sources = self.search_sources(query, depth=max(self._depth, top_k))
-        return self._fusion.fuse(sources.values())[:top_k]
+        return self._fusion.fuse(list(sources.values()))[:top_k]
 
     def search_sources(
         self, query: str, depth: int | None = None

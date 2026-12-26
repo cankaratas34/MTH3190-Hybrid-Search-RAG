@@ -50,7 +50,7 @@ class ContextBuilder:
 
     def build(self, question: str) -> list[Source]:
         """Soru koleksiyonun konusu dışındaysa boş liste döner."""
-        if not self._is_on_topic(question):
+        if not self.is_on_topic(question):
             return []
 
         question_vector = self._encoder.encode_query(question)
@@ -62,7 +62,8 @@ class ContextBuilder:
             sources.append(Source(number, document, passages))
         return sources
 
-    def _is_on_topic(self, question: str) -> bool:
+    def is_on_topic(self, question: str) -> bool:
+        """Soru koleksiyondaki en az bir dokümana yeterince yakın mı?"""
         # RRF skoru yalnızca sıraya bağlıdır, uygunluğun derecesini söylemez.
         # Bu yüzden eşik kosinüs benzerliğine uygulanır.
         best = self._dense.search(question, top_k=1)

@@ -41,8 +41,8 @@ LLM_MAX_NEW_TOKENS = 180
 RAG_DOCUMENTS = 4
 RAG_SENTENCES = 3
 # En yakın dokümanın kosinüs benzerliği bunun altındaysa soru koleksiyonun
-# konusu dışındadır. SciFact train sorgularının tamamı 0.63'ün üzerindedir,
-# konu dışı deneme sorularının tamamı 0.56'nın altında kalmıştır.
+# konusu dışında sayılır. SciFact train sorgularının tamamı 0.63'ün üzerindedir;
+# gerçek bir soru yanlışlıkla elenmesin diye eşik biraz altında tutulmuştur.
 RAG_MIN_SIMILARITY = 0.60
 # Cevaptaki bir cümle, kaynaktaki bir cümleye en az bu kadar benziyorsa o
 # kaynağa bağlanır.

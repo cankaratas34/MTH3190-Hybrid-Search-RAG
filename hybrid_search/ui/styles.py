@@ -1,12 +1,13 @@
 """Arayüzün renkleri ve stil kuralları.
 
 Renkler anlam taşır: BM25 mavi, dense pembe, ikisinin birleşimi olan hibrit ise
-bu iki rengin karışımı olan mordur.
+bu iki rengin karışımı olan mordur. Tonlar, renk körlüğünde de ayırt
+edilebilecek şekilde seçilmiştir; grafikler de aynı renkleri kullanır.
 """
 
-BM25_COLOR = "#1F5FBF"
+BM25_COLOR = "#2F75CC"
 DENSE_COLOR = "#C2356F"
-HYBRID_COLOR = "#6B3FA0"
+HYBRID_COLOR = "#6232A0"
 
 CSS = f"""
 <style>
