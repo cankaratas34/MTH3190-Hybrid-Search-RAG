@@ -4,7 +4,10 @@ MTH3190 Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği, Güz 2026 dönem 
 (Proje 4.1 – Hibrit Arama Mimarisi ve RAG Entegrasyonu)
 
 Bilimsel makale özetlerinde kelime tabanlı (BM25) ve anlam tabanlı (dense) aramayı
-birleştiren bir bilgi erişim sistemi.
+birleştiren bir bilgi erişim sistemi. Bulduğu özetlerden, açık kaynaklı bir dil
+modeliyle kaynak göstererek cevap yazar (RAG).
+
+![Yöntem karşılaştırma ekranı](docs/arayuz.png)
 
 | Modül | Durum |
 |---|---|
@@ -12,15 +15,16 @@ birleştiren bir bilgi erişim sistemi.
 | Değerlendirme: NDCG@10, MAP, Recall@k (sıfırdan) | tamam |
 | Dense arama (Sentence-Transformers + FAISS) | tamam |
 | Reciprocal Rank Fusion (sıfırdan) ve cross-encoder | tamam |
-| RAG ve web arayüzü | yapılacak |
+| RAG ve web arayüzü | tamam |
+| Deneyler ve teknik rapor | yapılacak |
 
 ## Gereksinimler
 
 - Python 3.11 veya üzeri
 - Git
-- Yaklaşık 2 GB boş disk alanı
+- En az 8 GB RAM ve yaklaşık 5 GB boş disk alanı
 - İlk kurulumda internet bağlantısı
-- Ekran kartı gerekmez, her şey işlemcide çalışır
+- Ekran kartı, API anahtarı veya ayrı bir program gerekmez; her şey işlemcide çalışır
 
 ## Kurulum
 
@@ -53,36 +57,62 @@ etkinleştirmeyi atlayıp komutlarda `python` yerine `.venv\Scripts\python` yaz�
 
 ## Çalıştırma
 
-**1. Hazırlık.** Veri setini ve modelleri indirir, 5.183 dokümanın vektörünü hesaplar.
-Yalnızca bir kez yapılır; işlemciye göre 3-15 dakika sürer.
+**1. Hazırlık.** Veri setini ve modelleri indirir (yaklaşık 2 GB), 5.183 dokümanın
+vektörünü hesaplar. Yalnızca bir kez yapılır; bilgisayara ve internet hızına göre
+10-25 dakika sürer.
 
 ```
 python main.py prepare
 ```
 
-**2. Arama.** Koleksiyon İngilizce olduğu için sorgular da İngilizce yazılır.
+**2. Web arayüzü.** Tarayıcıda http://localhost:8501 adresinde açılır. Kapatmak için
+terminalde `Ctrl+C`.
 
 ```
+python main.py app
+```
+
+- **Soru sor:** soruyu cevaplar, her cümlenin yanında kaynağını gösterir.
+- **Yöntemleri karşılaştır:** BM25, dense ve hibrit listeleri yan yana gösterir.
+
+Koleksiyon İngilizce olduğu için sorular ve sorgular da İngilizce yazılır.
+
+**3. Komut satırından kullanım (isteğe bağlı).**
+
+```
+python main.py ask "Do sugar-sweetened drinks increase the risk of type 2 diabetes?"
 python main.py search "vitamin D deficiency and immune response"
 python main.py search "vitamin D deficiency and immune response" --method bm25
 ```
 
-`--method` seçenekleri: `bm25`, `dense`, `hybrid` (varsayılan), `rerank`.
+`search` için `--method` seçenekleri: `bm25`, `dense`, `hybrid` (varsayılan), `rerank`.
 Hibrit sonuçların altında, dokümanın BM25 ve dense listelerinde kaçıncı sırada
 olduğu yazar.
 
-**3. Başarım ölçümü.** Dört yöntemi 300 test sorgusunda karşılaştırır. Cross-encoder
+**4. Başarım ölçümü.** Dört yöntemi 300 test sorgusunda karşılaştırır. Cross-encoder
 yavaş olduğu için birkaç dakika sürer.
 
 ```
 python main.py evaluate
 ```
 
-**4. Testler.**
+**5. Testler.**
 
 ```
 python -m pytest
 ```
+
+## Cevap nasıl üretiliyor?
+
+1. Soru koleksiyonun konusu dışındaysa (en yakın dokümanın kosinüs benzerliği 0,60'ın
+   altındaysa) dil modeline hiç sorulmaz.
+2. Hibrit aramanın ilk 4 dokümanından, soruyla en ilgili 3'er cümle seçilir.
+3. `Qwen/Qwen3.5-0.8B` modeli cevabı yalnızca bu cümlelere dayanarak yazar.
+4. Cevabın her cümlesi, vektör benzerliğiyle kaynak cümlelere bağlanır. Eşleşme
+   bulunamayan cümle "kaynakla eşleşmedi" diye işaretlenir.
+
+Model küçüktür ve hata yapabilir. Benzerlik eşleştirmesi konunun tuttuğunu gösterir,
+cümlenin doğru olduğunu kanıtlamaz.
 
 ## Veri seti
 
@@ -109,6 +139,7 @@ Hugging Face'ten indirilir; yanıt gelmezse program BEIR'in kendi sunucusunu den
 
 ```
 main.py                          komut satırı
+app.py                           web arayüzü
 hybrid_search/
   config.py                      ortak ayarlar
   errors.py                      hata sınıfları
@@ -117,6 +148,7 @@ hybrid_search/
   model_loading.py               hazır modelleri yükleme
   text/porter.py                 Porter gövdeleme
   text/preprocessor.py           ön işleme hattı
+  text/sentences.py              cümlelere bölme
   retrieval/base.py              arama yöntemlerinin ortak arayüzü
   retrieval/inverted_index.py    ters indeks
   retrieval/bm25.py              BM25
@@ -126,6 +158,12 @@ hybrid_search/
   retrieval/fusion.py            Reciprocal Rank Fusion
   retrieval/hybrid.py            BM25 ve dense'i paralel çalıştırma
   retrieval/reranker.py          cross-encoder ile yeniden sıralama
+  rag/context.py                 konu kontrolü ve bağlam seçimi
+  rag/generator.py               cevabı yazan dil modeli
+  rag/attribution.py             cevap cümlelerini kaynaklara bağlama
+  rag/pipeline.py                RAG adımlarını sırayla çalıştırma
+  ui/styles.py                   arayüzün renkleri ve stilleri
+  ui/rank_links.py               yöntem karşılaştırma çizimi
   evaluation/metrics.py          NDCG, MAP, Recall
   evaluation/evaluator.py        yöntemleri sorgular üzerinde puanlama
 tests/                           testler

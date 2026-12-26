@@ -1,0 +1,20 @@
+[server]
+# Yalnızca bu bilgisayardan erişilir; Windows güvenlik duvarı izin sormaz.
+address = "localhost"
+# İlk açılışta terminalde e-posta sorulmasın.
+showEmailPrompt = false
+
+[client]
+# Geliştiriciye yönelik "Deploy" düğmesi gizlenir.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#6B3FA0"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F4F8"
+textColor = "#1C2433"
+baseRadius = "small"

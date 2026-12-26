@@ -1,6 +1,8 @@
 """Komut satırı giriş noktası.
 
     python main.py prepare              veri setini, modelleri ve vektörleri hazırlar
+    python main.py app                  web arayüzünü açar
+    python main.py ask "soru"           soruyu kaynak göstererek cevaplar
     python main.py search "sorgu"       arama yapar
     python main.py evaluate             yöntemleri test sorgularında karşılaştırır
 """
@@ -11,9 +13,10 @@ import argparse
 import json
 import logging
 import os
+import subprocess
 import sys
 
-from hybrid_search.config import RESULTS_DIR
+from hybrid_search.config import RESULTS_DIR, ROOT_DIR
 from hybrid_search.dataset import SPLITS, SciFactLoader
 from hybrid_search.engine import METHODS, SearchEngine
 from hybrid_search.errors import HybridSearchError
@@ -27,7 +30,29 @@ def run_prepare(_: argparse.Namespace) -> None:
     for method in METHODS:
         # Bir deneme araması, gereken bütün model ve vektörleri hazırlar.
         engine.retriever(method).search("vitamin D", top_k=1)
+    logger.info("Dil modeli hazırlanıyor (ilk seferde yaklaşık 1,8 GB iner)...")
+    engine.rag.answer("Does vitamin D affect bone health?")
     logger.info("Her şey hazır.")
+
+
+def run_app(_: argparse.Namespace) -> None:
+    subprocess.run(
+        [sys.executable, "-m", "streamlit", "run", "app.py"], cwd=ROOT_DIR, check=False
+    )
+
+
+def run_ask(args: argparse.Namespace) -> None:
+    engine = SearchEngine(SciFactLoader().load_documents())
+    answer = engine.rag.answer(args.question)
+    if not answer.is_answered:
+        print("Koleksiyondaki dokümanlar bu soruyu cevaplamıyor.")
+    for sentence in answer.sentences:
+        citations = "".join(f"[{number}]" for number in sentence.citations)
+        print(f"{sentence.text} {citations or '(kaynakla eşleşmedi)'}")
+    if answer.sources:
+        print("\nBulunan dokümanlar:")
+    for source in answer.sources:
+        print(f"[{source.number}] {source.document.title} (doküman {source.document.doc_id})")
 
 
 def run_search(args: argparse.Namespace) -> None:
@@ -117,6 +142,13 @@ def build_parser() -> argparse.ArgumentParser:
         "prepare", help="veri setini, modelleri ve doküman vektörlerini hazırlar"
     )
     prepare.set_defaults(handler=run_prepare)
+
+    app = commands.add_parser("app", help="web arayüzünü tarayıcıda açar")
+    app.set_defaults(handler=run_app)
+
+    ask = commands.add_parser("ask", help="soruyu kaynak göstererek cevaplar (RAG)")
+    ask.add_argument("question", help="İngilizce soru")
+    ask.set_defaults(handler=run_ask)
 
     search = commands.add_parser("search", help="koleksiyonda arama yapar")
     search.add_argument("query", help="İngilizce arama sorgusu")
