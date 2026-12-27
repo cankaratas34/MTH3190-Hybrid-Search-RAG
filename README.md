@@ -9,15 +9,14 @@ modeliyle kaynak göstererek cevap yazar (RAG).
 
 ![Yöntem karşılaştırma ekranı](docs/arayuz.png)
 
-| Modül | Durum |
-|---|---|
-| Ön işleme, ters indeks, BM25 (sıfırdan) | tamam |
-| Değerlendirme: NDCG@10, MAP, Recall@k (sıfırdan) | tamam |
-| Dense arama (Sentence-Transformers + FAISS) | tamam |
-| Reciprocal Rank Fusion (sıfırdan) ve cross-encoder | tamam |
-| RAG ve web arayüzü | tamam |
-| Deneyler ve istatistiksel karşılaştırma | tamam |
-| Teknik rapor | yapılacak |
+Hazırlayan: Can Karataş (bireysel proje)
+
+## Nasıl çalışıyor?
+
+![Sistem mimarisi](docs/figures/mimari.png)
+
+BM25, ters indeks, Porter gövdeleme, RRF ve bütün değerlendirme metrikleri sıfırdan
+yazılmıştır.
 
 ## Gereksinimler
 
